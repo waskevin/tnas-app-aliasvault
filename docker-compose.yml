@@ -1,9 +1,6 @@
 services:
   aliasvault:
-    image: 
-aliasvault/aliasvault
-:
-0.31.3
+    image: aliasvault/aliasvault:0.31.3
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
