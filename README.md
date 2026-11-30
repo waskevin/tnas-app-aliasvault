@@ -1,6 +1,6 @@
 # AliasVault for TerraMaster TOS
 
-TOS 应用仓库说明：AliasVault 的容器化部署与应用中心打包准备。
+AliasVault  是面向 TerraMaster TOS 的应用说明与部署文档。
 
 ## 应用简介
 
@@ -22,10 +22,10 @@ AliasVault 是一个可在自有 NAS 上运行的容器应用。
 ## Docker 运行示例
 
 ```bash
-docker run -d --name aliasvault --restart unless-stopped -e TZ=Asia/Shanghai aliasvault/aliasvault:0.31.3
+docker compose up -d
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+官方单容器部署使用 80/443 Web 端口及可选 SMTP 25/587，并持久化 `/database`、`/logs`、`/secrets`、`/certificates`。本 TOS 包映射宿主机 10063/10463/10025/10587，并将上述目录持久化。
 
 ## 配置与数据
 
@@ -39,7 +39,6 @@ docker run -d --name aliasvault --restart unless-stopped -e TZ=Asia/Shanghai ali
 - 版本：固定版本标签，变更时更新说明。
 - 权限：默认不使用 privileged 和 host network。
 - 许可证：以 AliasVault 上游项目许可证为准。
-- 本仓库仅包含 TerraMaster 应用说明与打包准备文件，不代表已提交 TerraMaster 审核。
 
 ## 相关链接
 
